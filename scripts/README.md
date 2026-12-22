@@ -30,3 +30,11 @@ python3 06_compare_sage_casanovo.py \
   --sage ../results/sage_full_human/results_1pct_fdr.tsv \
   --out ../results/merged_full_human_vs_casanovo.csv
 ```
+
+## 4. Proteome Discoverer `.msf` Input (no raw file available)
+Extract the embedded MS2 spectra to MGF, which both Sage and Casanovo read:
+```bash
+python3 09_msf_to_mgf.py ../data/New_Data/sample.msf
+```
+Casanovo numbers MGF spectra by position, so pass `--mgf sample.mgf` to both
+`07_map_casanovo_to_fasta.py` and `06_compare_sage_casanovo.py` to recover scan numbers.

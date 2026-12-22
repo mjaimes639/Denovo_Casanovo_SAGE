@@ -206,7 +206,13 @@ def main() -> None:
     parser.add_argument("--min-score", type=float, default=0.5)
     parser.add_argument("--tag-len", type=int, default=6, help="Anchor tag length (I=L) for second pass")
     parser.add_argument("--ppm-tol", type=float, default=20.0, help="Precursor mass tolerance for second pass")
+    parser.add_argument("--mgf", type=Path, default=None, help="MGF given to Casanovo, to resolve index=N back to scan=N")
     args = parser.parse_args()
+
+    mgf_scans = []  # position in MGF -> scan number
+    if args.mgf:
+        with open(args.mgf, "r", encoding="utf-8", errors="replace") as f:
+            mgf_scans = [l.strip().split("=", 1)[1] for l in f if l.startswith("SCANS=")]
 
     with open(args.mztab, "r", encoding="utf-8", errors="replace") as f:
         lines = [l for l in f if l.startswith("PSH") or l.startswith("PSM")]
@@ -341,6 +347,9 @@ def main() -> None:
         for r, bare, il, sc in query_records:
             m = re.search(r"scan=(\d+)", r.get("spectra_ref", ""))
             scan = m.group(1) if m else r.get("spectra_ref", "")
+            m_idx = re.search(r"index=(\d+)", scan)
+            if mgf_scans and m_idx:
+                scan = mgf_scans[int(m_idx.group(1))]
             exp_mz = float(r.get("exp_mass_to_charge") or 0)
             calc_mz = float(r.get("calc_mass_to_charge") or 0)
             ppm = ((exp_mz - calc_mz) / calc_mz * 1e6) if calc_mz else 0.0
