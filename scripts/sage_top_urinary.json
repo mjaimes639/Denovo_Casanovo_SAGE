@@ -1,0 +1,49 @@
+{
+  "database": {
+    "bucket_size": 32768,
+    "enzyme": {
+      "missed_cleavages": 0,
+      "min_len": 6,
+      "max_len": 30,
+      "cleave_at": "",
+      "restrict": null,
+      "c_terminal": true
+    },
+    "fragment_min_mz": 150.0,
+    "fragment_max_mz": 2000.0,
+    "peptide_min_mass": 500.0,
+    "peptide_max_mass": 5000.0,
+    "ion_kinds": ["b", "y"],
+    "min_ion_index": 2,
+    "static_mods": {},
+    "variable_mods": {
+      "P": [15.994915],
+      "M": [15.994915]
+    },
+    "max_variable_mods": 2,
+    "decoy_tag": "rev_",
+    "generate_decoys": true,
+    "fasta": "/media/mjaimes/Volume1/Mosaiques/Others/Harald/Casanovo/Human_ top urinary proteins_2025_04_10.fasta"
+  },
+  "precursor_tol": {
+    "ppm": [-10.0, 10.0]
+  },
+  "fragment_tol": {
+    "ppm": [-20.0, 20.0]
+  },
+  "precursor_charge": [2, 8],
+  "isotope_errors": [0, 1],
+  "deisotope": true,
+  "chimera": false,
+  "wide_window": false,
+  "predict_rt": true,
+  "min_peaks": 15,
+  "max_peaks": 150,
+  "min_matched_peaks": 5,
+  "max_fragment_charge": 2,
+  "report_psms": 1,
+  "output_directory": "/media/mjaimes/Volume1/Mosaiques/Others/Harald/Casanovo/results/sage_top_urinary",
+  "mzml_paths": [
+    "/media/mjaimes/Volume1/Mosaiques/Others/Harald/Casanovo/data/210324L000001_centroid.mzML"
+  ]
+}

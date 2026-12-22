@@ -1,0 +1,94 @@
+###
+# Casanovo 5.x config (n_beams: 5, precursor_mass_tol: 10 ppm)
+# Note: casanovo_v5_0_0_v5_0_0.ckpt enforces its own checkpoint max_charge=4
+# and MskbPeptideTokenizer when loaded for inference.
+###
+precursor_mass_tol: 10
+isotope_error_range: [0, 1]
+min_peptide_len: 5
+max_peptide_len: 100
+predict_batch_size: 1024
+top_match: 1
+accelerator: "auto"
+devices:
+n_beams: 5
+
+enzyme: "non-specific"
+digestion: "non-specific"
+missed_cleavages: 0
+max_mods: 1
+allowed_fixed_mods: "C:C[Carbamidomethyl]"
+allowed_var_mods: "M:M[Oxidation],N:N[Deamidated],Q:Q[Deamidated],nterm:[Acetyl]-,nterm:[Carbamyl]-,nterm:[Ammonia-loss]-,nterm:[+25.980265]-"
+
+random_seed: 454
+n_log: 1
+tb_summarywriter: false
+log_metrics: false
+log_every_n_steps: 50
+lance_dir:
+val_check_interval: 50_000
+
+min_peaks: 20
+max_peaks: 150
+min_mz: 50.0
+max_mz: 2500.0
+min_intensity: 0.01
+remove_precursor_tol: 2.0
+# Note: casanovo_v5_0_0_v5_0_0.ckpt was trained with max_charge=4 (charge_encoder size 4).
+# Setting max_charge > 4 in config lets the dataloader pass z>=5 scans into the model,
+# causing IndexError in charge_encoder. Keep max_charge: 4 for v5_0_0 inference.
+max_charge: 4
+
+dim_model: 512
+n_head: 8
+dim_feedforward: 1024
+n_layers: 9
+dropout: 0.0
+dim_intensity:
+warmup_iters: 100_000
+cosine_schedule_period_iters: 600_000
+learning_rate: 5e-4
+weight_decay: 1e-5
+train_label_smoothing: 0.01
+train_batch_size: 32
+max_epochs: 30
+shuffle: true
+shuffle_buffer_size: 10_000
+num_sanity_val_steps: 0
+calculate_precision: false
+accumulate_grad_batches: 1
+gradient_clip_val:
+gradient_clip_algorithm:
+precision: "32-true"
+replace_isoleucine_with_leucine: true
+massivekb_tokenizer: false
+
+residues:
+  "G": 57.021464
+  "A": 71.037114
+  "S": 87.032028
+  "P": 97.052764
+  "V": 99.068414
+  "T": 101.047670
+  "C": 103.009185
+  "L": 113.084064
+  "I": 113.084064
+  "N": 114.042927
+  "D": 115.026943
+  "Q": 128.058578
+  "K": 128.094963
+  "E": 129.042593
+  "M": 131.040485
+  "H": 137.058912
+  "F": 147.068414
+  "R": 156.101111
+  "Y": 163.063329
+  "W": 186.079313
+  "C[Carbamidomethyl]": 160.030649
+  "M[Oxidation]": 147.035400
+  "N[Deamidated]": 115.026943
+  "Q[Deamidated]": 129.042594
+  "[Acetyl]-": 42.010565
+  "[Carbamyl]-": 43.005814
+  "[Ammonia-loss]-": -17.026549
+  "[+25.980265]-": 25.980265
